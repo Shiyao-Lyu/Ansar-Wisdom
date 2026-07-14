@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>安萨尔智慧 · IT渠道授权服务</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Noto+Sans+Arabic:wght@300..700&family=Noto+Sans+SC:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== 全局重置 & 基础 ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Noto Sans SC', 'Noto Sans Arabic', sans-serif;
+            background: #F5F7FA;
+            color: #1A2A3A;
+            line-height: 1.6;
+        }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        .bg-primary { background: #0F1B3D; }
+        .text-primary { color: #0F1B3D; }
+        .bg-accent { background: #00C6D7; }
+        .text-accent { color: #00C6D7; }
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(15,27,61,0.06);
+            padding: 1.75rem;
+            transition: box-shadow 0.25s ease;
+        }
+        .card:hover { box-shadow: 0 8px 24px rgba(15,27,61,0.10); }
+        .section { padding: 4rem 0; }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 2rem;
+            color: #0F1B3D;
+            border-left: 4px solid #00C6D7;
+            padding-left: 1rem;
+        }
+        /* ===== 导航栏 - 防止换行 ===== */
+        .flex-center {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 1rem;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem 1.2rem;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+        .nav-link:hover { color: #fff; border-bottom-color: #00C6D7; }
+        /* ===== Hero ===== */
+        .hero-gradient { background: linear-gradient(135deg, #0F1B3D 0%, #004a6b 100%); }
+        .hero-title, .hero-desc { color: #ffffff !important; }
+        .hero-desc { opacity: 0.9; }
+        /* ===== 信任条 ===== */
+        .trust-bar {
+            transform: translateY(-2rem);
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(15,27,61,0.10);
+            padding: 1.5rem 2rem;
+        }
+        /* ===== Logo样式 ===== */
+        .vendor-logo {
+            max-height: 70px;
+            width: auto;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        .vendor-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        .partner-logo {
+            max-height: 44px;
+            width: auto;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            margin: 0.3rem 0.6rem 0.3rem 0;
+        }
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        .logo-placeholder {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef2f7;
+            color: #0F1B3D;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.3rem 1rem;
+            border-radius: 6px;
+            border: 1px solid #dce2ec;
+            min-height: 50px;
+            min-width: 100px;
+            text-align: center;
+        }
+        .partner-placeholder {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.7rem;
+            min-height: 36px;
+            min-width: 70px;
+        }
+        /* ===== 服务卡片 ===== */
+        .service-card { border-left: 4px solid #00C6D7; }
+        /* ===== 语言下拉菜单 ===== */
+        .lang-dropdown {
+            position: relative;
+            display: inline-block;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+        [dir="rtl"] .lang-dropdown {
+            margin-left: 0;
+            margin-right: auto;
+        }
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.85);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 30px;
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+        }
+        .lang-btn:hover {
+            background: rgba(255,255,255,0.16);
+            color: #fff;
+            border-color: rgba(255,255,255,0.3);
+        }
+        .lang-btn svg {
+            flex-shrink: 0;
+        }
+        .lang-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 140px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+            padding: 0.4rem 0;
+            margin: 0;
+            list-style: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: all 0.25s ease;
+            z-index: 999;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .lang-menu.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .lang-menu li {
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+            color: #1A2A3A;
+            cursor: pointer;
+            transition: background 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .lang-menu li:hover {
+            background: #f0f4f9;
+        }
+        .lang-menu li.active-lang {
+            background: #e8edf5;
+            font-weight: 600;
+            color: #0F1B3D;
+        }
+        /* ===== RTL ===== */
+        [dir="rtl"] .nav { flex-direction: row-reverse; }
+        [dir="rtl"] .section-title { border-left: none; border-right: 4px solid #00C6D7; padding-left: 0; padding-right: 1rem; }
+        [dir="rtl"] .service-card { border-left: none; border-right: 4px solid #00C6D7; }
+        [dir="rtl"] .trust-bar { flex-direction: row-reverse; }
+        [dir="rtl"] .partner-logo { margin: 0.3rem 0 0.3rem 0.6rem; }
+        [dir="rtl"] .lang-menu {
+            right: auto;
+            left: 0;
+        }
+        [dir="rtl"] .lang-menu li {
+            flex-direction: row-reverse;
+        }
+        /* ===== 布局工具 ===== */
+        .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+        .gap-4 { gap: 1rem; }
+        .mt-4 { margin-top: 2rem; }
+        .mb-4 { margin-bottom: 2rem; }
+        .text-sm { font-size: 0.9rem; }
+        .text-xs { font-size: 0.75rem; }
+        .font-bold { font-weight: 700; }
+        .news-item { padding: 0.75rem 0; border-bottom: 1px solid #f0f2f6; }
+        .news-item:last-child { border-bottom: none; }
+        .tag { background: #eef2f7; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.75rem; color: #0F1B3D; }
+        .contact-info a { color: #0F1B3D; text-decoration: none; }
+        .contact-info a:hover { color: #00C6D7; }
+        .company-name { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; flex-shrink: 0; }
+        .about-text { line-height: 1.8; color: #2d3a4a; }
+        .about-text p { margin-bottom: 1rem; }
+        .partner-group { margin-bottom: 1.5rem; }
+        .partner-group h4 { font-size: 0.95rem; color: #0F1B3D; border-bottom: 2px solid #00C6D7; padding-bottom: 0.4rem; margin-bottom: 0.8rem; }
+        .partner-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.8rem; }
+        .vendor-section {
+            background: #f8faff;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid #e8edf5;
+        }
+        .vendor-grid { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; }
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .container { padding: 0 1rem; }
+            .trust-bar { transform: translateY(0); margin-top: 1rem; }
+            .vendor-grid { gap: 1rem; }
+            .partner-logo { max-height: 32px; }
+            .vendor-logo { max-height: 50px; }
+            .nav { gap: 0.4rem 0.8rem; }
+            .nav-link { font-size: 0.8rem; }
+            .company-name { font-size: 0.9rem; }
+            .flex-center { flex-wrap: wrap; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 导航 ===== -->
+    <nav class="bg-primary py-4" style="border-bottom:1px solid rgba(255,255,255,0.05);">
+        <div class="container flex-center">
+            <div class="text-white font-bold text-lg company-name" data-key="company">安萨尔智慧数字科技有限公司</div>
+            <div class="nav">
+                <a href="#home" class="nav-link" data-target="home" data-key="nav_home">首页</a>
+                <a href="#about" class="nav-link" data-target="about" data-key="nav_about">关于</a>
+                <a href="#vendors" class="nav-link" data-target="vendors" data-key="nav_vendors">授权厂商</a>
+                <a href="#services" class="nav-link" data-target="services" data-key="nav_services">服务</a>
+                <a href="#cases" class="nav-link" data-target="cases" data-key="nav_cases">客户与案例</a>
+                <a href="#news" class="nav-link" data-target="news" data-key="nav_news">新闻动态</a>
+                <a href="#contact" class="nav-link" data-target="contact" data-key="nav_contact">联系</a>
+            </div>
+            <!-- ===== 语言切换 ===== -->
+            <div class="lang-dropdown">
+                <button class="lang-btn" id="langBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="2" y1="12" x2="22" y2="12"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                    <span id="currentLangLabel">中文</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:4px;">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </button>
+                <ul class="lang-menu" id="langMenu">
+                    <li data-lang="zh">🇨🇳 中文</li>
+                    <li data-lang="en">🇬🇧 English</li>
+                    <li data-lang="fr">🇫🇷 Français</li>
+                    <li data-lang="ar">🇸🇦 العربية</li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO (id=home) ===== -->
+    <section id="home" class="hero-gradient py-5" style="padding:5rem 0 4rem;">
+        <div class="container">
+            <div class="max-w-2xl">
+                <h1 class="text-4xl font-bold leading-tight hero-title" style="font-size:3rem; letter-spacing:-0.02em;" data-key="hero_title">连接全球软件<br />赋能阿尔及利亚数字化</h1>
+                <p class="text-lg mt-4 hero-desc" style="max-width:600px;" data-key="hero_desc">华为 · 中兴 · 海康威视 · 烽火 等全球一线厂商合作伙伴，深耕阿尔及利亚市场。</p>
+                <div class="flex gap-4 mt-6 flex-wrap">
+                    <a href="#vendors" class="bg-accent text-primary px-6 py-3 rounded-md font-semibold shadow-lg hover:opacity-90 transition" data-key="hero_cta1">查看授权厂商</a>
+                    <a href="#services" class="bg-white/10 backdrop-blur-sm text-white px-6 py-3 rounded-md font-semibold border border-white/30 hover:bg-white/20 transition" data-key="hero_cta2">了解服务</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 信任条 ===== -->
+    <div class="container" style="margin-top:-2.5rem; position:relative; z-index:10;">
+        <div class="trust-bar grid-4" style="grid-template-columns: repeat(4,1fr);">
+            <div class="text-center"><span class="text-2xl font-bold text-primary">20+</span><p class="text-sm text-gray-500" data-key="trust_partners">阿尔及利亚合作方</p></div>
+            <div class="text-center"><span class="text-2xl font-bold text-primary">4+</span><p class="text-sm text-gray-500" data-key="trust_vendors">授权厂商</p></div>
+            <div class="text-center"><span class="text-2xl font-bold text-primary">50+</span><p class="text-sm text-gray-500" data-key="trust_clients">服务客户</p></div>
+            <div class="text-center"><span class="text-2xl font-bold text-primary">4h</span><p class="text-sm text-gray-500" data-key="trust_sla">SLA 响应</p></div>
+        </div>
+    </div>
+
+    <!-- ===== 关于公司 + 合作方 (id=about) ===== -->
+    <section id="about" class="section" style="padding-top:1rem;">
+        <div class="container">
+            <h2 class="section-title" data-key="about_title">关于安萨尔智慧</h2>
+            <div class="grid-2">
+                <div class="card about-text">
+                    <p data-key="about_p1">安萨尔智慧数字科技有限公司是上海敬在信息科技有限公司在阿尔及利亚的战略合作伙伴，专注于国际软件产品代理、数字化解决方案咨询以及本地化技术服务。</p>
+                    <p data-key="about_p2">公司致力于将全球领先的软件技术和数字化解决方案引入阿尔及利亚市场，为政府机构、企业集团、教育机构、医疗机构以及各行业客户提供专业的软件产品、实施服务及持续运维支持。</p>
+                    <p data-key="about_p3">依托中国总部的技术资源和本地服务团队，我们不仅提供软件产品，更帮助客户实现数字化转型和业务创新。</p>
+                    <p data-key="about_p4"><strong>作为连接国际软件厂商与阿尔及利亚市场的重要桥梁，我们致力于成为客户值得信赖的长期数字化合作伙伴。</strong></p>
+                </div>
+                <div class="card" style="background:#f8faff;">
+                    <div style="font-size:1.8rem; margin-bottom:0.5rem;">🤝</div>
+                    <h3 style="color:#0F1B3D; margin-bottom:0.8rem;" data-key="partners_title">阿尔及利亚合作方</h3>
+                    <div class="partner-group">
+                        <h4 data-key="partners_construction">🏗️ 建筑工程 / 国际工程</h4>
+                        <div class="partner-grid">
+                            <img src="dizhi-gongcheng.png" class="partner-logo" alt="中国地质工程集团" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中国地质工程集团</span>
+
+                            <img src="zhongding.png" class="partner-logo" alt="中鼎国际建设集团" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中鼎国际建设集团</span>
+
+                            <img src="zhongtian-jianshe.png" class="partner-logo" alt="中天建设集团" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中天建设集团</span>
+
+                            <img src="qingjian.png" class="partner-logo" alt="青建集团" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">青建集团</span>
+
+                            <img src="beijing-liujian.png" class="partner-logo" alt="北京六建集团" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">北京六建集团</span>
+
+                            <img src="beijing-chengjian.png" class="partner-logo" alt="北京城建集团" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">北京城建集团</span>
+
+                            <img src="anhui-jiangong.png" class="partner-logo" alt="安徽建工集团" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">安徽建工集团</span>
+
+                            <img src="zhongguo-shiyou.png" class="partner-logo" alt="中国石油" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中国石油</span>
+
+                            <img src="zhongguo-tiejian.png" class="partner-logo" alt="中国铁建国际" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中国铁建国际</span>
+
+                            <img src="zhongtie.png" class="partner-logo" alt="中铁国际" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中铁国际</span>
+
+                            <img src="zhongguo-jianzhu.png" class="partner-logo" alt="中国建筑" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中国建筑</span>
+
+                            <img src="jixiegongcheng.png" class="partner-logo" alt="中国机械工业建设" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中国机械工业建设</span>
+
+                            <img src="hangkongjishu.png" class="partner-logo" alt="中国航空技术国际工程" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中国航空技术国际工程</span>
+
+                            <img src="dianzi-chukou.png" class="partner-logo" alt="中国电子出口" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中国电子出口</span>
+
+                            <img src="shandong-jingjijishu.png" class="partner-logo" alt="中国山东国际经济技术合作" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中国山东国际经济技术合作</span>
+
+                            <img src="shanxi-guoji.png" class="partner-logo" alt="中国山西国际经济技术合作" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中国山西国际经济技术合作</span>
+
+                            <img src="zhonghe-zhongyuan.png" class="partner-logo" alt="中核集团中国中原" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中核集团中国中原</span>
+
+                            <img src="zhongtongjiansanju.png" class="partner-logo" alt="中国通信建设第三工程局" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中国通信建设第三工程局</span>
+
+                            <img src="zhongguo-shuidian.png" class="partner-logo" alt="中国水电阿尔及利亚" onerror="this.style.display='none'">
+                            <span class="logo-placeholder partner-placeholder">中国水电阿尔及利亚</span>
+                        </div>
+                    </div>
+                    <p style="margin-top:1rem; font-size:0.8rem; color:#8899aa;" data-key="partners_note">* 排名不分先后，持续扩展中</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 授权厂商 (id=vendors) ===== -->
+    <section id="vendors" class="section" style="padding-top:0;">
+        <div class="container">
+            <h2 class="section-title" data-key="vendors_title">授权厂商</h2>
+            <div class="vendor-section">
+                <div class="vendor-grid">
+                    <img src="huawei.png" class="vendor-logo" alt="华为" onerror="this.style.display='none'">
+                    <span class="logo-placeholder" style="min-height:70px; min-width:120px; font-size:1rem;">华为</span>
+
+                    <img src="hikvision.png" class="vendor-logo" alt="海康威视" onerror="this.style.display='none'">
+                    <span class="logo-placeholder" style="min-height:70px; min-width:120px; font-size:1rem;">海康威视</span>
+
+                    <img src="zte.png" class="vendor-logo" alt="中兴" onerror="this.style.display='none'">
+                    <span class="logo-placeholder" style="min-height:70px; min-width:120px; font-size:1rem;">中兴</span>
+
+                    <img src="fiberhome.png" class="vendor-logo" alt="烽火通信" onerror="this.style.display='none'">
+                    <span class="logo-placeholder" style="min-height:70px; min-width:120px; font-size:1rem;">烽火通信</span>
+                </div>
+                <p class="text-sm text-gray-400 mt-4" data-key="vendors_note">* 持续扩展中</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 服务概览 (id=services) ===== -->
+    <section id="services" class="section" style="padding-top:0;">
+        <div class="container">
+            <h2 class="section-title" data-key="services_title">服务概览</h2>
+            <div class="grid-2">
+                <div class="card service-card"><div class="text-accent text-2xl mb-2">⚡</div><h3 class="font-bold text-lg" data-key="svc_dist">软件代理与分销</h3><p class="text-sm text-gray-600" data-key="svc_dist_desc">国际一线厂商软件产品授权代理</p></div>
+                <div class="card service-card"><div class="text-accent text-2xl mb-2">🛠️</div><h3 class="font-bold text-lg" data-key="svc_deploy">数字化咨询与实施</h3><p class="text-sm text-gray-600" data-key="svc_deploy_desc">解决方案设计、部署与集成</p></div>
+                <div class="card service-card"><div class="text-accent text-2xl mb-2">🔧</div><h3 class="font-bold text-lg" data-key="svc_maint">本地化运维支持</h3><p class="text-sm text-gray-600" data-key="svc_maint_desc">阿尔及利亚本地团队，4h SLA响应</p></div>
+                <div class="card service-card"><div class="text-accent text-2xl mb-2">📊</div><h3 class="font-bold text-lg" data-key="svc_consult">持续创新与转型</h3><p class="text-sm text-gray-600" data-key="svc_consult_desc">陪伴客户实现数字化转型与业务创新</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 客户案例 (id=cases) ===== -->
+    <section id="cases" class="section" style="padding-top:0;">
+        <div class="container">
+            <h2 class="section-title" data-key="cases_title">客户案例</h2>
+            <div class="grid-3">
+                <div class="card"><div class="text-accent font-bold" data-key="case1_tag">🏛️ 政府</div><p class="font-semibold" data-key="case1_title">阿尔及利亚政府机构</p><p class="text-sm text-gray-600" data-key="case1_desc">数字化办公平台部署</p></div>
+                <div class="card"><div class="text-accent font-bold" data-key="case2_tag">🏭 能源</div><p class="font-semibold" data-key="case2_title">阿尔及利亚能源集团</p><p class="text-sm text-gray-600" data-key="case2_desc">智能制造与数据中台</p></div>
+                <div class="card"><div class="text-accent font-bold" data-key="case3_tag">🏥 医疗</div><p class="font-semibold" data-key="case3_title">阿尔及利亚医疗机构</p><p class="text-sm text-gray-600" data-key="case3_desc">医疗信息化系统建设</p></div>
+            </div>
+            <div class="mt-4"><a href="#" class="text-accent font-medium" data-key="cases_more">查看全部案例 →</a></div>
+        </div>
+    </section>
+
+    <!-- ===== 新闻动态 (id=news) ===== -->
+    <section id="news" class="section" style="padding-top:0;">
+        <div class="container">
+            <h2 class="section-title" data-key="news_title">新闻动态</h2>
+            <div class="card">
+                <div class="news-item flex-center"><span class="text-xs text-gray-400">2026-07-01</span><span class="tag" data-key="news_tag1">活动</span><span class="font-medium" data-key="news_item1">阿尔及利亚数字化峰会 主题演讲</span></div>
+                <div class="news-item flex-center"><span class="text-xs text-gray-400">2026-06-20</span><span class="tag" data-key="news_tag2">合作</span><span class="font-medium" data-key="news_item2">与华为签署阿尔及利亚区域代理协议</span></div>
+                <div class="news-item flex-center"><span class="text-xs text-gray-400">2026-06-05</span><span class="tag" data-key="news_tag3">案例</span><span class="font-medium" data-key="news_item3">助力阿尔及利亚教育机构智慧校园建设</span></div>
+            </div>
+            <div class="mt-4"><a href="#" class="text-accent font-medium" data-key="news_more">更多新闻 →</a></div>
+        </div>
+    </section>
+
+    <!-- ===== 联系 (id=contact) ===== -->
+    <section id="contact" class="section" style="padding-bottom:2rem;">
+        <div class="container">
+            <h2 class="section-title" data-key="contact_title">联系</h2>
+            <div class="grid-2">
+                <div class="card contact-info">
+                    <p>
+                        <span class="font-bold" data-key="contact_email_label">✉️ 邮箱</span>
+                        <a href="mailto:contact@ansarwisdom.com">contact@ansarwisdom.com</a>
+                    </p>
+                    <p class="mt-4 text-sm text-gray-500" data-key="branch_offices">📍 阿尔及利亚 · 阿尔及尔</p>
+                    <p class="text-sm text-gray-500" data-key="partner_note">上海敬在信息科技 · 战略合作支持</p>
+                </div>
+                <div class="card" style="background:#eef2f7; display:flex; align-items:center; justify-content:center; min-height:200px;">
+                    <div class="text-gray-400 text-center">
+                        🗺️ <span data-key="map_placeholder">阿尔及利亚 · 阿尔及尔</span><br />
+                        <span class="text-xs" data-key="map_note">(Google Map 占位)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 底部 ===== -->
+    <footer class="bg-primary text-white/70 py-6 text-sm">
+        <div class="container flex-center">
+            <span data-key="footer_copyright">© 2026 安萨尔智慧数字科技有限公司 · 专注阿尔及利亚市场</span>
+            <span>中 | EN | FR | ع</span>
+        </div>
+    </footer>
+
+    <!-- ===== 多语言 i18n 引擎 + 导航跳转 ===== -->
+    <script>
+        (function() {
+            const translations = {
+                zh: {
+                    company: '安萨尔智慧数字科技有限公司',
+                    nav_home: '首页', nav_about: '关于', nav_vendors: '授权厂商', nav_services: '服务',
+                    nav_cases: '客户与案例', nav_news: '新闻动态', nav_contact: '联系',
+                    hero_title: '连接全球软件<br>赋能阿尔及利亚数字化',
+                    hero_desc: '华为 · 中兴 · 海康威视 · 烽火 等全球一线厂商合作伙伴，深耕阿尔及利亚市场。',
+                    hero_cta1: '查看授权厂商', hero_cta2: '了解服务',
+                    trust_partners: '阿尔及利亚合作方', trust_vendors: '授权厂商', trust_clients: '服务客户', trust_sla: 'SLA 响应',
+                    about_title: '关于安萨尔智慧',
+                    about_p1: '安萨尔智慧数字科技有限公司是上海敬在信息科技有限公司在阿尔及利亚的战略合作伙伴，专注于国际软件产品代理、数字化解决方案咨询以及本地化技术服务。',
+                    about_p2: '公司致力于将全球领先的软件技术和数字化解决方案引入阿尔及利亚市场，为政府机构、企业集团、教育机构、医疗机构以及各行业客户提供专业的软件产品、实施服务及持续运维支持。',
+                    about_p3: '依托中国总部的技术资源和本地服务团队，我们不仅提供软件产品，更帮助客户实现数字化转型和业务创新。',
+                    about_p4: '作为连接国际软件厂商与阿尔及利亚市场的重要桥梁，我们致力于成为客户值得信赖的长期数字化合作伙伴。',
+                    partners_title: '阿尔及利亚合作方',
+                    partners_construction: '🏗️ 建筑工程 / 国际工程',
+                    partners_note: '* 排名不分先后，持续扩展中',
+                    vendors_title: '授权厂商',
+                    vendors_note: '* 持续扩展中',
+                    services_title: '服务概览',
+                    svc_dist: '软件代理与分销', svc_dist_desc: '国际一线厂商软件产品授权代理',
+                    svc_deploy: '数字化咨询与实施', svc_deploy_desc: '解决方案设计、部署与集成',
+                    svc_maint: '本地化运维支持', svc_maint_desc: '阿尔及利亚本地团队，4h SLA响应',
+                    svc_consult: '持续创新与转型', svc_consult_desc: '陪伴客户实现数字化转型与业务创新',
+                    cases_title: '客户案例',
+                    case1_tag: '🏛️ 政府', case1_title: '阿尔及利亚政府机构', case1_desc: '数字化办公平台部署',
+                    case2_tag: '🏭 能源', case2_title: '阿尔及利亚能源集团', case2_desc: '智能制造与数据中台',
+                    case3_tag: '🏥 医疗', case3_title: '阿尔及利亚医疗机构', case3_desc: '医疗信息化系统建设',
+                    cases_more: '查看全部案例 →',
+                    news_title: '新闻动态',
+                    news_tag1: '活动', news_item1: '阿尔及利亚数字化峰会 主题演讲',
+                    news_tag2: '合作', news_item2: '与华为签署阿尔及利亚区域代理协议',
+                    news_tag3: '案例', news_item3: '助力阿尔及利亚教育机构智慧校园建设',
+                    news_more: '更多新闻 →',
+                    contact_title: '联系',
+                    contact_email_label: '✉️ 邮箱',
+                    branch_offices: '📍 阿尔及利亚 · 阿尔及尔',
+                    partner_note: '上海敬在信息科技 · 战略合作支持',
+                    map_placeholder: '阿尔及利亚 · 阿尔及尔',
+                    map_note: '(Google Map 占位)',
+                    footer_copyright: '© 2026 安萨尔智慧数字科技有限公司 · 专注阿尔及利亚市场'
+                },
+                en: {
+                    company: 'Ansar Wisdom Digital Technology Co.,Ltd',
+                    nav_home: 'Home', nav_about: 'About', nav_vendors: 'Vendors', nav_services: 'Services',
+                    nav_cases: 'Clients & Cases', nav_news: 'News', nav_contact: 'Contact',
+                    hero_title: 'Connecting Global Software<br>Empowering Algeria\'s Digitalization',
+                    hero_desc: 'Huawei · ZTE · HIKVISION · FiberHome and other global leading vendors, deeply rooted in Algeria market.',
+                    hero_cta1: 'View Vendors', hero_cta2: 'Our Services',
+                    trust_partners: 'Algeria Partners', trust_vendors: 'Vendors', trust_clients: 'Clients', trust_sla: 'SLA Response',
+                    about_title: 'About Ansar Wisdom',
+                    about_p1: 'Ansar Wisdom Digital Technology Co.,Ltd is the strategic partner of Shanghai Jingzai Information Technology Co.,Ltd in Algeria, specializing in international software product agency, digital solution consulting, and localized technical services.',
+                    about_p2: 'The company is committed to introducing world-leading software technologies and digital solutions to the Algerian market, providing professional software products, implementation services, and ongoing maintenance support to government agencies, enterprises, educational institutions, healthcare organizations, and clients across various industries.',
+                    about_p3: 'Leveraging the technical resources of our China headquarters and local service teams, we not only provide software products but also help clients achieve digital transformation and business innovation.',
+                    about_p4: 'As an important bridge connecting international software vendors with the Algerian market, we are committed to being our clients\' trusted long-term digital partner.',
+                    partners_title: 'Algeria Partners',
+                    partners_construction: '🏗️ Construction / International Engineering',
+                    partners_note: '* In no particular order, continuously expanding',
+                    vendors_title: 'Authorized Vendors',
+                    vendors_note: '* Continuously expanding',
+                    services_title: 'Our Services',
+                    svc_dist: 'Software Agency & Distribution', svc_dist_desc: 'Authorized agency for global leading software products',
+                    svc_deploy: 'Digital Consulting & Implementation', svc_deploy_desc: 'Solution design, deployment & integration',
+                    svc_maint: 'Localized O&M Support', svc_maint_desc: 'Local team in Algeria, 4h SLA response',
+                    svc_consult: 'Continuous Innovation & Transformation', svc_consult_desc: 'Accompanying clients through digital transformation',
+                    cases_title: 'Client Cases',
+                    case1_tag: '🏛️ Government', case1_title: 'Algerian Government Agency', case1_desc: 'Digital office platform deployment',
+                    case2_tag: '🏭 Energy', case2_title: 'Algerian Energy Group', case2_desc: 'Smart manufacturing & data platform',
+                    case3_tag: '🏥 Healthcare', case3_title: 'Algerian Healthcare Institution', case3_desc: 'Healthcare information system construction',
+                    cases_more: 'View all cases →',
+                    news_title: 'News',
+                    news_tag1: 'Event', news_item1: 'Algeria Digital Summit Keynote',
+                    news_tag2: 'Partnership', news_item2: 'Signed Algeria regional agency agreement with Huawei',
+                    news_tag3: 'Case', news_item3: 'Smart campus construction for Algerian educational institutions',
+                    news_more: 'More news →',
+                    contact_title: 'Contact',
+                    contact_email_label: '✉️ Email',
+                    branch_offices: '📍 Algeria · Algiers',
+                    partner_note: 'Shanghai Jingzai Information Technology · Strategic Partner',
+                    map_placeholder: 'Algeria · Algiers',
+                    map_note: '(Google Map placeholder)',
+                    footer_copyright: '© 2026 Ansar Wisdom Digital Technology Co.,Ltd · Focus Algeria'
+                },
+                fr: {
+                    company: 'Société Ansar Technologie Numérique et Sagesse',
+                    nav_home: 'Accueil', nav_about: 'À propos', nav_vendors: 'Fournisseurs', nav_services: 'Services',
+                    nav_cases: 'Clients & Cas', nav_news: 'Actualités', nav_contact: 'Contact',
+                    hero_title: 'Connecter les logiciels mondiaux<br>Autonomiser la numérisation de l\'Algérie',
+                    hero_desc: 'Huawei · ZTE · HIKVISION · FiberHome et autres leaders mondiaux, ancrés sur le marché algérien.',
+                    hero_cta1: 'Voir les fournisseurs', hero_cta2: 'Nos services',
+                    trust_partners: 'Partenaires Algérie', trust_vendors: 'Fournisseurs', trust_clients: 'Clients', trust_sla: 'SLA 4h',
+                    about_title: 'À propos d\'Ansar Wisdom',
+                    about_p1: 'Société Ansar Technologie Numérique et Sagesse est le partenaire stratégique de Shanghai Jingzai Information Technology Co.,Ltd en Algérie, spécialisé dans l\'agence de produits logiciels internationaux, le conseil en solutions numériques et les services techniques localisés.',
+                    about_p2: 'L\'entreprise s\'engage à introduire les technologies logicielles et solutions numériques de pointe sur le marché algérien, en fournissant des produits logiciels professionnels, des services d\'implémentation et un support de maintenance continu aux agences gouvernementales, entreprises, établissements d\'enseignement, organismes de santé et clients de divers secteurs.',
+                    about_p3: 'S\'appuyant sur les ressources techniques du siège chinois et les équipes de service locales, nous aidons les clients à réaliser leur transformation numérique et leur innovation commerciale.',
+                    about_p4: 'En tant que pont important entre les éditeurs de logiciels internationaux et le marché algérien, nous nous engageons à être un partenaire numérique de confiance à long terme pour nos clients.',
+                    partners_title: 'Partenaires Algérie',
+                    partners_construction: '🏗️ BTP / Ingénierie internationale',
+                    partners_note: '* Sans ordre particulier, en expansion continue',
+                    vendors_title: 'Fournisseurs agréés',
+                    vendors_note: '* En expansion continue',
+                    services_title: 'Nos services',
+                    svc_dist: 'Agence et distribution logicielle', svc_dist_desc: 'Agence agréée de produits logiciels internationaux',
+                    svc_deploy: 'Conseil et implémentation numérique', svc_deploy_desc: 'Conception, déploiement et intégration de solutions',
+                    svc_maint: 'Support O&M localisé', svc_maint_desc: 'Équipe locale en Algérie, SLA 4h',
+                    svc_consult: 'Innovation et transformation continues', svc_consult_desc: 'Accompagner les clients dans leur transformation numérique',
+                    cases_title: 'Cas clients',
+                    case1_tag: '🏛️ Gouvernement', case1_title: 'Institution gouvernementale algérienne', case1_desc: 'Déploiement de plateforme bureautique numérique',
+                    case2_tag: '🏭 Énergie', case2_title: 'Groupe énergétique algérien', case2_desc: 'Fabrication intelligente et plateforme de données',
+                    case3_tag: '🏥 Santé', case3_title: 'Établissement de santé algérien', case3_desc: 'Construction de système d\'information médicale',
+                    cases_more: 'Voir tous les cas →',
+                    news_title: 'Actualités',
+                    news_tag1: 'Événement', news_item1: 'Sommet numérique algérien Keynote',
+                    news_tag2: 'Partenariat', news_item2: 'Signature d\'un accord d\'agence régionale avec Huawei en Algérie',
+                    news_tag3: 'Cas', news_item3: 'Construction de campus intelligent pour les établissements éducatifs algériens',
+                    news_more: 'Plus d\'actualités →',
+                    contact_title: 'Contact',
+                    contact_email_label: '✉️ Email',
+                    branch_offices: '📍 Algérie · Alger',
+                    partner_note: 'Shanghai Jingzai Information Technology · Partenaire stratégique',
+                    map_placeholder: 'Algérie · Alger',
+                    map_note: '(Google Map placeholder)',
+                    footer_copyright: '© 2026 Société Ansar Technologie Numérique et Sagesse · Focus Algérie'
+                },
+                ar: {
+                    company: 'شركة أنصار للحكمة والتكنولوجيا الرقمية',
+                    nav_home: 'الرئيسية', nav_about: 'عن الشركة', nav_vendors: 'الموزعون', nav_services: 'الخدمات',
+                    nav_cases: 'العملاء والحالات', nav_news: 'الأخبار', nav_contact: 'اتصل بنا',
+                    hero_title: 'ربط البرمجيات العالمية<br>تمكين رقمنة الجزائر',
+                    hero_desc: 'هواوي · زد تي إي · هايكفيجن · فايبرهوم وغيرهم من كبار الموزعين العالميين، التركيز على السوق الجزائري.',
+                    hero_cta1: 'عرض الموزعين', hero_cta2: 'خدماتنا',
+                    trust_partners: 'شركاء الجزائر', trust_vendors: 'الموزعون', trust_clients: 'العملاء', trust_sla: 'الاستجابة SLA',
+                    about_title: 'عن شركة أنصار للحكمة',
+                    about_p1: 'شركة أنصار للحكمة والتكنولوجيا الرقمية هي الشريك الاستراتيجي لشركة شنغهاي جينغتساي لتكنولوجيا المعلومات في الجزائر، متخصصة في وكالة المنتجات البرمجية الدولية، واستشارات الحلول الرقمية، والخدمات التقنية المحلية.',
+                    about_p2: 'تلتزم الشركة بإدخال أحدث التقنيات البرمجية والحلول الرقمية إلى السوق الجزائري، وتوفير منتجات برمجية احترافية وخدمات تنفيذ ودعم صيانة مستمر للجهات الحكومية والمؤسسات والمرافق التعليمية والطبية والعملاء في مختلف القطاعات.',
+                    about_p3: 'بالاعتماد على الموارد التقنية للمقر الرئيسي في الصين والفرق المحلية، نساعد العملاء على تحقيق التحول الرقمي والابتكار في أعمالهم.',
+                    about_p4: 'كجسر مهم يربط بين مزودي البرمجيات الدوليين والسوق الجزائري، نلتزم بأن نكون شريكاً رقمياً موثوقاً وطويل الأمد لعملائنا.',
+                    partners_title: 'شركاء الجزائر',
+                    partners_construction: '🏗️ البناء / الهندسة الدولية',
+                    partners_note: '* بدون ترتيب معين، في توسع مستمر',
+                    vendors_title: 'الموزعون المعتمدون',
+                    vendors_note: '* في توسع مستمر',
+                    services_title: 'خدماتنا',
+                    svc_dist: 'وكالة البرمجيات والتوزيع', svc_dist_desc: 'وكالة معتمدة لمنتجات البرمجيات العالمية',
+                    svc_deploy: 'استشارات وتنفيذ رقمي', svc_deploy_desc: 'تصميم الحلول والنشر والتكامل',
+                    svc_maint: 'دعم التشغيل والصيانة المحلي', svc_maint_desc: 'فريق محلي في الجزائر، استجابة SLA خلال 4 ساعات',
+                    svc_consult: 'الابتكار والتحول المستمر', svc_consult_desc: 'مرافقة العملاء في رحلة التحول الرقمي',
+                    cases_title: 'حالات العملاء',
+                    case1_tag: '🏛️ حكومة', case1_title: 'هيئة حكومية جزائرية', case1_desc: 'نشر منصة العمل الرقمي',
+                    case2_tag: '🏭 طاقة', case2_title: 'مجموعة طاقة جزائرية', case2_desc: 'التصنيع الذكي ومنصة البيانات',
+                    case3_tag: '🏥 صحة', case3_title: 'مؤسسة صحية جزائرية', case3_desc: 'بناء نظام المعلومات الصحية',
+                    cases_more: 'عرض جميع الحالات →',
+                    news_title: 'الأخبار',
+                    news_tag1: 'فعالية', news_item1: 'قمة تكنولوجيا المعلومات الجزائرية',
+                    news_tag2: 'شراكة', news_item2: 'توقيع اتفاق وكالة إقليمية مع هواوي في الجزائر',
+                    news_tag3: 'حالة', news_item3: 'بناء حرم جامعي ذكي للمؤسسات التعليمية الجزائرية',
+                    news_more: 'المزيد من الأخبار →',
+                    contact_title: 'اتصل بنا',
+                    contact_email_label: '✉️ البريد الإلكتروني',
+                    branch_offices: '📍 الجزائر · الجزائر العاصمة',
+                    partner_note: 'شنغهاي جينغتساي لتكنولوجيا المعلومات · دعم استراتيجي',
+                    map_placeholder: 'الجزائر · الجزائر العاصمة',
+                    map_note: '(خريطة Google مؤقتة)',
+                    footer_copyright: '© 2026 شركة أنصار للحكمة والتكنولوجيا الرقمية · التركيز على الجزائر'
+                }
+            };
+
+            function applyLanguage(lang) {
+                const dict = translations[lang] || translations.zh;
+                document.querySelectorAll('[data-key]').forEach(el => {
+                    const key = el.getAttribute('data-key');
+                    if (dict[key] !== undefined) {
+                        el.innerHTML = dict[key];
+                    }
+                });
+                document.documentElement.lang = lang;
+                if (lang === 'ar') {
+                    document.documentElement.setAttribute('dir', 'rtl');
+                } else {
+                    document.documentElement.removeAttribute('dir');
+                }
+                document.querySelectorAll('.lang-menu li').forEach(opt => {
+                    opt.classList.toggle('active-lang', opt.getAttribute('data-lang') === lang);
+                });
+                const langNames = { zh: '中文', en: 'English', fr: 'Français', ar: 'العربية' };
+                const label = document.getElementById('currentLangLabel');
+                if (label && langNames[lang]) {
+                    label.textContent = langNames[lang];
+                }
+            }
+
+            // ===== 语言下拉菜单逻辑 =====
+            const langBtn = document.getElementById('langBtn');
+            const langMenu = document.getElementById('langMenu');
+
+            if (langBtn && langMenu) {
+                langBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    langMenu.classList.toggle('open');
+                });
+
+                document.querySelectorAll('.lang-menu li').forEach(option => {
+                    option.addEventListener('click', function() {
+                        const lang = this.getAttribute('data-lang');
+                        if (lang) {
+                            applyLanguage(lang);
+                            langMenu.classList.remove('open');
+                        }
+                    });
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!langBtn.contains(e.target) && !langMenu.contains(e.target)) {
+                        langMenu.classList.remove('open');
+                    }
+                });
+            }
+
+            // ===== 导航点击平滑跳转 =====
+            document.querySelectorAll('.nav-link[data-target]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('data-target');
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl) {
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            // 初始化
+            const initialLang = document.documentElement.lang || 'zh';
+            applyLanguage(initialLang);
+        })();
+    </script>
+
+</body>
+</html>
